@@ -2,12 +2,16 @@
 
 Пакет для проектов на Unreal Engine 5.7 с **VR Template**. Здесь собраны 111 Blueprint-классов. У каждого есть страница с настройкой, схемой компонентов, точками входа в граф и короткой проверкой для VR Preview.
 
+**[ГДД всех 14 проектов и общих систем](../../Content/StudentVR/README.md)** объясняют правила игры, взаимодействия между объектами, последствия ошибок и условия завершения. Ниже у каждого раздела есть ссылка на соответствующий ГДД.
+
 ## Первый запуск
 
 1. Закройте редактор и поместите папку `Content/StudentVR` в `Content` своего проекта так, чтобы файл двери оказался в `Content/StudentVR/Common/BP_Door.uasset`. В проекте с готовыми объектами можно использовать отдельную копию карты для проверки.
 2. Откройте карту с `Player Start` и полом с коллизией. В **World Settings → GameMode Override** выберите [BP_StudentVRGameMode](Movement/BP_StudentVRGameMode.md). Если у проекта уже свой режим игры, назначьте в нём **Default Pawn Class** равным [BP_SmoothVRPawn](Movement/BP_SmoothVRPawn.md).
 3. В **Project Settings** найдите **Default Mapping Contexts** для Enhanced Input. Включите **Enable Default Mapping Contexts**, если параметр выключен. Добавьте `IMC_SmoothWalk` из `StudentVR/Movement` с приоритетом **1** и флагом **Add Immediately**. Остальные строки нужны для рук, меню и поворота. Перезапустите редактор и откройте **VR Preview**.
 4. Правый стик перемещает игрока относительно взгляда, левый выполняет поворот. Захват берёт предмет. Курок руки использует удерживаемый предмет или доступную точку рядом со свободной рукой.
+
+[Русские надписи](../../Content/StudentVR/Fonts/README.md) уже настроены в `BP_VRObject → Caption`. При переносе оставьте папку `StudentVR/Fonts` рядом с `Common`.
 
 ## Старт через VR-меню
 
@@ -35,11 +39,15 @@
 
 ### Стартовое меню · `StartMenu`
 
+[ГДД системы · правила и проверка в игре](../../Content/StudentVR/StartMenu/GDD_StartMenu.md)
+
 - [Стартовый экран, кнопки и выбор карты · WBP_StartMenu](StartMenu/WBP_StartMenu.md)
 - [Камера, панель и два указателя · BP_StartMenuPawn](StartMenu/BP_StartMenuPawn.md)
 - [Режим стартовой карты · BP_StartMenuGameMode](StartMenu/BP_StartMenuGameMode.md)
 
 ### Общие объекты · `Common`
+
+[ГДД системы · правила и проверка в игре](../../Content/StudentVR/Common/GDD_Common.md)
 
 Начните с двери и ключа. Для последовательности заданий используйте Target, BP_CountGate и BP_SignalGroup.
 
@@ -65,12 +73,16 @@
 
 ### Ходьба и руки в VR · `Movement`
 
+[ГДД системы · правила и проверка в игре](../../Content/StudentVR/Movement/GDD_Movement.md)
+
 Выберите режим игры на карте, затем подключите контекст ввода. У персонажа можно менять скорость ходьбы и радиус взаимодействия.
 
 - [VR-персонаж с ходьбой стиком · BP_SmoothVRPawn](Movement/BP_SmoothVRPawn.md)
 - [Режим игры с нужным VR-персонажем · BP_StudentVRGameMode](Movement/BP_StudentVRGameMode.md)
 
 ### Киберинженер · `Cyberengineer`
+
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/Cyberengineer/GDD_Cyberengineer.md)
 
 Письмо запускает заявку. На рабочем месте расставьте кресло, ящик и отдельные ячейки инструментов. Результат ремонта передаётся из системы команды.
 
@@ -81,6 +93,8 @@
 
 ### Ингредиенты, корзина и котёл · `Debt`
 
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/Debt/GDD_Debt.md)
+
 Разместите ингредиенты и корзину. Свяжите две кнопки меню с котлом, а котёл — с событиями приготовления и употребления в проекте команды.
 
 - [Ингредиент для корзины · BP_Ingredient](Debt/BP_Ingredient.md)
@@ -90,6 +104,8 @@
 - [Кнопка выбора у котла · BP_CauldronOption](Debt/BP_CauldronOption.md)
 
 ### Детектив и доска улик · `Detective`
+
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/Detective/GDD_Detective.md)
 
 Укажите тип каждой улики и совпадающий тип ячейки. Для переноса между картами назначьте специальный Game Instance.
 
@@ -102,6 +118,8 @@
 - [Данные улик между картами · BP_EvidenceTravelState](Detective/BP_EvidenceTravelState.md)
 
 ### Флора · `Flora`
+
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/Flora/GDD_Flora.md)
 
 Свяжите траву с грядкой. После скоса посадите семя, полейте, соберите цветок и обменяйте его у фермера или на столе.
 
@@ -118,6 +136,8 @@
 
 ### Сад · `Garden`
 
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/Garden/GDD_Garden.md)
+
 Сопоставьте землю и платформы по ID. Четыре платформы могут отправлять сигналы одному счётчику. Для веток поставьте отдельный счётчик.
 
 - [Цветок со случайным числом поливов · BP_ThirstyFlower](Garden/BP_ThirstyFlower.md)
@@ -126,6 +146,8 @@
 - [Ветка над цветком · BP_Branch](Garden/BP_Branch.md)
 
 ### Теплица · `Greenhouse`
+
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/Greenhouse/GDD_Greenhouse.md)
 
 Свяжите очки со скрытой подсказкой. У растения отдельно отмечаются полив и удобрение, после обоих действий можно открыть продолжение.
 
@@ -136,11 +158,15 @@
 
 ### Последняя станция · `LastStation`
 
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/LastStation/GDD_LastStation.md)
+
 Оформите каждый вход отдельно и задайте, куда ведут верный и ошибочный выбор.
 
 - [Посадка в поезд · BP_TrainEntrance](LastStation/BP_TrainEntrance.md)
 
 ### Последний двор · `LastYard`
+
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/LastYard/GDD_LastYard.md)
 
 Поставьте один директор волн, назначьте точки появления, свяжите с ним укрытие и разместите припасы и панель состояния.
 
@@ -156,6 +182,8 @@
 
 ### Морок · `Morok`
 
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/Morok/GDD_Morok.md)
+
 Разложите банки с разными материалами декалей и поставьте холст. Игрок набирает краску кистью и ведёт ею по поверхности.
 
 - [Банка с краской · BP_PaintPot](Morok/BP_PaintPot.md)
@@ -164,6 +192,8 @@
 - [Художник у мольберта · BP_Painter](Morok/BP_Painter.md)
 
 ### Пункт выдачи заказов · `ParcelPoint`
+
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/ParcelPoint/GDD_ParcelPoint.md)
 
 Стойка связывает сканирование, посылку, подтверждение и телефон. Номера в очереди должны совпадать с ID коробок на полках.
 
@@ -184,6 +214,8 @@
 
 ### Остров сокровищ · `TreasureIsland`
 
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/TreasureIsland/GDD_TreasureIsland.md)
+
 Поставьте три разные реликвии. Назначьте сундук в Target алтаря и итоговый экран в Target сундука.
 
 - [Реликвия — корона · BP_Relic](TreasureIsland/BP_Relic.md)
@@ -195,6 +227,8 @@
 
 ### Зимний лес · `WinterForest`
 
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/WinterForest/GDD_WinterForest.md)
+
 Свяжите еду и погоду с контроллером выживания. Цикл освещения управляет отдельным направленным светом.
 
 - [Еда · BP_Food](WinterForest/BP_Food.md)
@@ -205,11 +239,15 @@
 
 ### Покупатель зелья · `Witchconer`
 
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/Witchconer/GDD_Witchconer.md)
+
 Для заказа нужны покупатель и переносимое зелье с совпадающим ID. Поведение зелья описано в разделе Debt.
 
 - [Покупатель зелья · BP_PotionCustomer](Witchconer/BP_PotionCustomer.md)
 
 ### Нулевая зона · `ZeroZone`
+
+[ГДД проекта · правила и проверка в игре](../../Content/StudentVR/ZeroZone/GDD_ZeroZone.md)
 
 Заполните Sources у аномалии включаемыми объектами комнаты. Свяжите с ней укрытие, укажите сущность и точки встречи.
 
