@@ -1,16 +1,14 @@
 # Стартовый экран · `WBP_StartMenu`
 
-[К справочнику](../README.md) · [Памятка художнику](../../../project/MyProject/Content/StudentVR/StartMenu/ART_StartMenu.md) · [Макет меню](WBP_StartMenu_800x500.svg) · [Макет каталога](Projects_800x500.svg)
+[К справочнику](../README.md) · [Памятка художнику](../../../project/MyProject/Content/StudentVR/StartMenu/ART_StartMenu.md) · [Макет SVG](WBP_StartMenu_800x500.svg)
 
-**Все проекты** открывает [14 тестовых карт](../../../project/MyProject/Content/StudentVR/TestMaps/README.md). **Начать игру** загружает выбранную общую карту. **Выйти из игры** вызывает штатный **Quit Game**. Лучи и нажатия обеих рук обслуживает [BP_StartMenuPawn](BP_StartMenuPawn.md).
-
-[Главная страница](StartMenu-UE57.png) · [Выбор проекта](Projects-UE57.png)
+Игрок видит перед собой две кнопки. **Начать игру** загружает выбранную карту. **Выйти из игры** вызывает штатный **Quit Game**. Меню получает щелчки от VR-контроллеров через [BP_StartMenuPawn](BP_StartMenuPawn.md). Игровая карта со своими заданиями загружается после выбора старта.
 
 ## Подключить к студенческому проекту
 
-1. Откройте **Content → StudentVR → StartMenu → WBP_StartMenu**. В **Class Defaults → Gameplay Map** выберите свою игровую карту. После выбора нажмите **Compile** и **Save**. Начальное значение — `/Game/VRTemplate/VRTemplateMap`.
+1. Откройте **Content → StudentVR → StartMenu → WBP_StartMenu**. В **Class Defaults → Gameplay Map** выберите свою игровую карту. После выбора нажмите **Compile** и **Save**. Начальное значение — `/Game/StudentVR/TestMaps/TestVR_ZeroZone`.
 2. В **Project Settings → Maps & Modes → Game Default Map** выберите **L_VRStart**. На стартовой карте уже заданы режим меню и точка появления.
-3. Откройте **L_VRStart** и запустите **VR Preview**. Если у сборки есть список карт в **Packaging**, добавьте туда `L_VRStart`, игровую карту и все доступные в каталоге стенды.
+3. Для проверки в редакторе откройте **L_VRStart** и запустите **VR Preview**. Для сборки с явным списком карт добавьте в **Packaging → List of maps to include in a packaged build** стартовую и игровую карты.
 
 ## Структура и оформление
 
@@ -18,11 +16,7 @@
 
 | Элемент | Что можно менять |
 | --- | --- |
-| `Pages` | Widget Switcher. Индекс 0 — главное меню, 1 — каталог. |
-| `Layout`, `Background` | Содержимое и фон первой страницы. |
-| `ProjectsButton`, `BackButton` | Открыть каталог и вернуться. |
-| `Projects`, `DirectoryBG`, `DirectoryTitle` | Вторая страница, её фон и заголовок. |
-| `Test_Имя`, `Test_ИмяLabel` | Кнопка проекта и её подпись. Например, `Test_Garden` открывает `Map_Garden`. |
+| `Layout`, `Background` | Компоновка и фон всей панели. |
 | `Title`, `Hint` | Заголовок и подсказка об управлении. |
 | `StartButton`, `StartButtonLabel` | Первая кнопка и текст «Начать игру». |
 | `QuitButton`, `QuitButtonLabel` | Вторая кнопка и текст «Выйти из игры». |
@@ -31,9 +25,7 @@
 
 ## Что происходит в графе
 
-- **Все проекты / Назад** вызывают **Set Active Widget Index** у `Pages`.
-- Каждая кнопка `Test_…` проверяет `Starting`, выставляет защиту от второго нажатия и вызывает **Open Level (by Object Reference)** для своего поля `Map_…`. Карту меняйте в **Class Defaults → Test Maps**.
-- **Начать игру** проверяет `GameplayMap`, устанавливает `Starting` и открывает общую карту. Изменение `GameplayMap` не меняет каталог.
+- **StartButton → On Clicked** проверяет `GameplayMap`, устанавливает флаг `Starting` и вызывает **Open Level (by Object Reference)**. Флаг защищает переход от повторного щелчка второй рукой.
 - **QuitButton → On Clicked** вызывает **Quit Game** с учётом ограничений платформы. Для проверки выхода из приложения используйте **Standalone Game** или сборку.
 - Нажатие засчитывается при отпускании курка на той же кнопке. При наведении меняется её цвет.
 
