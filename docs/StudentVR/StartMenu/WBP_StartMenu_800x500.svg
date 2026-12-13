@@ -10,16 +10,13 @@
   <g id="T_UI_Quit_Normal" inkscape:groupmode="layer" inkscape:label="T_UI_Quit_Normal">
     <rect id="QuitButton" x="56" y="329" width="688" height="96" rx="12" fill="#355675"/>
   </g>
-  <g id="T_UI_Projects_Normal" inkscape:groupmode="layer" inkscape:label="T_UI_Projects_Normal">
-    <rect id="ProjectsButton" x="480" y="42" width="264" height="74" rx="8" fill="#ffd278"/>
-  </g>
   <g id="Guides" inkscape:groupmode="layer" inkscape:label="Guides" font-family="Roboto, Arial, sans-serif">
     <g id="TextSlots" stroke="#95c0dd" stroke-opacity="0.65" stroke-width="1" stroke-dasharray="5 5" fill="none">
-      <rect id="Title" x="56" y="40" width="410" height="84"/>
+      <rect id="Title" x="56" y="40" width="692" height="84"/>
       <rect id="Hint" x="58" y="130" width="680" height="56"/>
     </g>
     <g id="TextPreview">
-      <text x="68" y="97" fill="#f7fcff" font-size="39" font-weight="700">Главное меню</text>
+      <text x="68" y="97" fill="#f7fcff" font-size="36" font-weight="700">Бабушкина теплица</text>
       <text x="68" y="166" fill="#daebf4" font-size="24">Наведите луч и нажмите курок</text>
       <text id="StartButtonLabel" x="400" y="265" text-anchor="middle" font-size="30" font-weight="700" fill="#102b31">Начать игру</text>
       <text id="QuitButtonLabel" x="400" y="387" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">Выйти из игры</text>
@@ -31,7 +28,7 @@
     <g id="Notes" font-size="13" fill="#b0d5ea" font-weight="500" letter-spacing="0.35">
       <text x="56" y="26">WBP_StartMenu  ·  800 × 500 px</text>
       <text x="744" y="26" text-anchor="end">Перед экспортом скройте Guides</text>
-      <text x="612" y="88" text-anchor="middle" font-size="25" fill="#132735">Все проекты</text>
+      <text x="734" y="67" text-anchor="end">Title  ·  692 × 84</text>
       <text x="724" y="162" text-anchor="end">Hint  ·  680 × 56</text>
       <text x="24" y="321" text-anchor="middle">26</text>
       <text x="780" y="260" text-anchor="middle">96</text>
