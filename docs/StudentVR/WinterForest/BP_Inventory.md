@@ -10,7 +10,7 @@
 
 ## Структура
 
-**Родитель** — [BP_Basket](../Debt/BP_Basket.md). Ассет в Content Browser — `Content/StudentVR/WinterForest/BP_Inventory`.
+**Родитель** — [BP_Basket](../Common/BP_Basket.md). Ассет в Content Browser — `Content/StudentVR/WinterForest/BP_Inventory`.
 
 Унаследованные компоненты доступны в панели **Components**.
 
@@ -22,7 +22,7 @@
 | --- | --- |
 | `AcceptAny` | вкл. |
 
-Игровые события наследуются от [BP_Basket](../Debt/BP_Basket.md). Откройте родительский Blueprint, чтобы проследить цепочку узлов.
+Игровые события наследуются от [BP_Basket](../Common/BP_Basket.md). Откройте родительский Blueprint, чтобы проследить цепочку узлов.
 
 ## Проверка в VR
 
