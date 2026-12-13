@@ -6,13 +6,49 @@
 *.tar.gz
 *.tgz
 
-# Local attachments and editor files
+# Local attachments and temporary files
 /.codex-attachments/
 *.tmp
+
+# IDE workspaces generated next to the Unreal project
 /project/MyProject/.vs/
 /project/MyProject/.idea/
+/project/MyProject/.vscode/
+/project/MyProject/*.sln
+/project/MyProject/*.slnx
+/project/MyProject/*.suo
+/project/MyProject/*.VC.db
+/project/MyProject/*.VC.opendb
+/project/MyProject/*.xcworkspace/
+/project/MyProject/*.xcodeproj/
+
+# Unreal-generated data. Keep Config, Content, Source and Build inputs in Git.
 /project/MyProject/Binaries/
 /project/MyProject/DerivedDataCache/
 /project/MyProject/Intermediate/
 /project/MyProject/Saved/
+/project/MyProject/Build/Receipts/
+/project/MyProject/Plugins/**/Intermediate/
+/project/MyProject/Plugins/**/DerivedDataCache/
+/project/MyProject/Plugins/**/Saved/
+/project/MyProject/Plugins/**/Binaries/
+
+# Per-user settings, local collections and signing keys
 /project/MyProject/Config/User*.ini
+/project/MyProject/Config/*/User*.ini
+/project/MyProject/Content/Developers/*/Collections/
+/project/MyProject/**/*.keystore
+/project/MyProject/**/*.jks
+/project/MyProject/**/*.p12
+/project/MyProject/**/*.pfx
+/project/MyProject/**/*.mobileprovision
+
+# Packaged output if exported into the project
+/project/MyProject/PackagedBuilds/
+/project/MyProject/Windows/
+/project/MyProject/WindowsNoEditor/
+/project/MyProject/Android_ASTC/
+/project/MyProject/Android_Multi/
+/project/MyProject/*.apk
+/project/MyProject/*.aab
+/project/MyProject/*.obb

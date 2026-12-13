@@ -4,10 +4,14 @@
 
 **[ГДД всех 14 проектов и общих систем](../../project/MyProject/Content/StudentVR/README.md)** объясняют правила игры, взаимодействия между объектами, последствия ошибок и условия завершения. Ниже у каждого раздела есть ссылка на соответствующий ГДД.
 
-## Первый запуск
+## Проверка MyProject в шлеме
 
-1. Откройте [MyProject.uproject](../../project/MyProject/MyProject.uproject) в UE 5.7. Все Blueprint уже в проекте. Если работаете в другом VR Template, закройте его редактор и скопируйте [папку StudentVR](../../project/MyProject/Content/StudentVR/) в `Content` этого проекта. Проверьте путь к двери — `Content/StudentVR/Common/BP_Door.uasset`. В проекте с готовыми объектами можно использовать отдельную копию карты для проверки.
-2. Откройте карту с `Player Start` и полом с коллизией. В **World Settings → GameMode Override** выберите [BP_StudentVRGameMode](Movement/BP_StudentVRGameMode.md). Если у проекта уже свой режим игры, назначьте в нём **Default Pawn Class** равным [BP_SmoothVRPawn](Movement/BP_SmoothVRPawn.md).
+Откройте [MyProject.uproject](../../project/MyProject/MyProject.uproject) в UE 5.7. В этом проекте уже настроены меню, ходьба и поворот. На карте `L_VRStart` выберите **Play → VR Preview**. Укажите лучом на «Начать игру» и нажмите и отпустите курок. На `VRTemplateMap` правый стик перемещает игрока, левый поворачивает на 45°. Если редактор открыл другую карту, выберите **Content → StudentVR → StartMenu → L_VRStart** перед запуском.
+
+## Перенос в другой проект
+
+1. Закройте редактор и скопируйте [папку StudentVR](../../project/MyProject/Content/StudentVR/) в `Content` своего проекта с VR Template. Проверьте путь к двери — `Content/StudentVR/Common/BP_Door.uasset`.
+2. Откройте игровую карту с `Player Start` и полом с коллизией. В **World Settings → GameMode Override** выберите [BP_StudentVRGameMode](Movement/BP_StudentVRGameMode.md). Если у проекта уже свой режим игры, назначьте в нём **Default Pawn Class** равным [BP_SmoothVRPawn](Movement/BP_SmoothVRPawn.md). На карте меню `L_VRStart` сохраните `BP_StartMenuGameMode`.
 3. В **Project Settings** найдите **Default Mapping Contexts** для Enhanced Input. Включите **Enable Default Mapping Contexts**, если параметр выключен. Добавьте `IMC_SmoothWalk` из `StudentVR/Movement` с приоритетом **1** и флагом **Add Immediately**. Остальные строки нужны для рук, меню и поворота. Перезапустите редактор и откройте **VR Preview**.
 4. Правый стик перемещает игрока относительно взгляда, левый выполняет поворот. Захват берёт предмет. Курок руки использует удерживаемый предмет или доступную точку рядом со свободной рукой.
 
@@ -15,7 +19,7 @@
 
 ## Старт через VR-меню
 
-В **Project Settings → Maps & Modes → Game Default Map** укажите `L_VRStart`. В [WBP_StartMenu](StartMenu/WBP_StartMenu.md) выберите свою карту в **Class Defaults → Gameplay Map**. Для пробы откройте `L_VRStart` и запустите **VR Preview**. Кнопки нажимаются курком любой руки.
+В **Project Settings → Maps & Modes** укажите `L_VRStart` в полях **Editor Startup Map** и **Game Default Map**. В [WBP_StartMenu](StartMenu/WBP_StartMenu.md) выберите свою игровую карту в **Class Defaults → Gameplay Map**. Для пробы откройте `L_VRStart` и запустите **VR Preview**. Кнопки нажимаются курком любой руки.
 
 ## Первый объект на карте
 

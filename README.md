@@ -4,13 +4,21 @@
 
 **[Проект MyProject для UE 5.7](project/MyProject/)** · **[Blueprint и ГДД StudentVR](project/MyProject/Content/StudentVR/)** · **[Справочник по 111 классам](docs/StudentVR/README.md)**
 
-## Открыть MyProject
+## Быстрая проверка в MyProject
 
 1. Клонируйте репозиторий целиком. В папке `project/MyProject` откройте [MyProject.uproject](project/MyProject/MyProject.uproject) в Unreal Engine 5.7. Рядом с файлом проекта должны лежать папки `Config` и `Content`.
-2. По умолчанию открывается `VRTemplateMap`. Для проверки меню откройте **Content → StudentVR → StartMenu → L_VRStart** и запустите **VR Preview**. Кнопка «Начать игру» ведёт на `VRTemplateMap`.
-3. Все Blueprint, карты и материалы редактируйте в [MyProject](project/MyProject/). Общий набор [StudentVR](project/MyProject/Content/StudentVR/) находится в этом же проекте. Из этой папки переносите готовые объекты в студенческие проекты.
+2. При запуске редактора и игры открывается `L_VRStart`. Если редактор восстановил предыдущую карту, откройте **Content → StudentVR → StartMenu → L_VRStart**. Подключите шлем и запустите **Play → VR Preview** с этой карты.
+3. Наведите луч любой руки на «Начать игру», нажмите и отпустите курок. Откроется `VRTemplateMap`. На ней уже назначен `BP_StudentVRGameMode` с персонажем `BP_SmoothVRPawn`.
+4. Отклоните **правый стик** вперёд или вбок. Персонаж идёт относительно направления взгляда, при отпускании останавливается. **Левый стик** поворачивает на 45°. В самом меню ходьба отключена.
+5. Для повторной проверки завершите сеанс и запустите VR Preview с `L_VRStart`. Выход из приложения кнопкой «Выйти из игры» проверяйте в **Standalone Game**.
 
-Папки `Saved`, `Intermediate` и `DerivedDataCache` создаёт Unreal Editor. Индивидуальные настройки, включая токен Android File Server, храните в локальном `project/MyProject/Config/UserEngine.ini`. Перед отправкой изменений проверьте, что в `DefaultEngine.ini` не появился `SecurityToken`.
+Общая папка для правок и переноса в другие проекты — [MyProject → Content → StudentVR](project/MyProject/Content/StudentVR/). Контекст `IMC_SmoothWalk` уже подключён в `DefaultInput.ini` с приоритетом 1. При смене игровой карты проверьте её **World Settings → GameMode Override**.
+
+## Что хранится в Git
+
+В Git входят `.uproject`, общие настройки из `Config`, карты, Blueprint и остальные исходные ассеты. Кэши UE, временные файлы, архивы и скомпилированные модули остаются локально. Если добавляете плагин, доступный только в бинарном виде, проверьте, как он будет установлен на других ПК. По умолчанию его папка `Binaries` исключена.
+
+Токен Android File Server храните в локальном `project/MyProject/Config/UserEngine.ini`. При первом открытии свежей копии UE может записать `SecurityToken` в отслеживаемый `DefaultEngine.ini`. Перед коммитом перенесите эту строку в `UserEngine.ini` под тем же заголовком секции. Правила `.gitignore` действуют на файлы целиком.
 
 ## [Геймдизайн 14 проектов и трёх общих систем](project/MyProject/Content/StudentVR/README.md)
 
@@ -27,7 +35,7 @@
 ## Перенести комплект в свой VR Template
 
 1. Закройте Unreal Editor. Скопируйте [папку StudentVR](project/MyProject/Content/StudentVR/) из `project/MyProject/Content` в `Content` своего проекта с VR Template. Итоговый путь к стартовой карте — `Content/StudentVR/StartMenu/L_VRStart.umap`.
-2. В **Project Settings → Maps & Modes → Game Default Map** выберите `L_VRStart`. Откройте `WBP_StartMenu` и в **Class Defaults → Gameplay Map** укажите свою игровую карту. [Настройка меню](docs/StudentVR/StartMenu/WBP_StartMenu.md)
+2. В **Project Settings → Maps & Modes** выберите `L_VRStart` в **Editor Startup Map** и **Game Default Map**. Откройте `WBP_StartMenu` и в **Class Defaults → Gameplay Map** укажите свою игровую карту. [Настройка меню](docs/StudentVR/StartMenu/WBP_StartMenu.md)
 3. Для ходьбы правым стиком на игровой карте назначьте `BP_StudentVRGameMode` и добавьте `IMC_SmoothWalk` в **Enhanced Input → Default Mapping Contexts** с приоритетом 1. [Настройка ходьбы и рук](docs/StudentVR/Movement/BP_SmoothVRPawn.md)
 4. Откройте `L_VRStart` и запустите **VR Preview**. Наведите контроллер на «Начать игру», нажмите и отпустите курок.
 
