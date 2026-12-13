@@ -1,1 +1,18 @@
-/Content.rar
+# Local exports
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+
+# Local attachments and editor files
+/.codex-attachments/
+*.tmp
+/project/MyProject/.vs/
+/project/MyProject/.idea/
+/project/MyProject/Binaries/
+/project/MyProject/DerivedDataCache/
+/project/MyProject/Intermediate/
+/project/MyProject/Saved/
+/project/MyProject/Config/User*.ini
