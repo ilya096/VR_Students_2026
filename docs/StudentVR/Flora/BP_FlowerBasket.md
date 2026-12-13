@@ -2,7 +2,7 @@
 
 [К справочнику](../README.md) · Флора
 
-Вариант [BP_Basket](../Debt/BP_Basket.md) принимает `Flower` и по умолчанию следует за игроком. Настройте `BeltOffset` так, чтобы рука доставала до зоны приёма и выдачи.
+Вариант [BP_Basket](../Common/BP_Basket.md) принимает `Flower` и по умолчанию следует за игроком. Настройте `BeltOffset` так, чтобы рука доставала до зоны приёма и выдачи.
 
 ## Как оформить
 
@@ -10,7 +10,7 @@
 
 ## Структура
 
-**Родитель** — [BP_Basket](../Debt/BP_Basket.md). Ассет в Content Browser — `Content/StudentVR/Flora/BP_FlowerBasket`.
+**Родитель** — [BP_Basket](../Common/BP_Basket.md). Ассет в Content Browser — `Content/StudentVR/Flora/BP_FlowerBasket`.
 
 Унаследованные компоненты доступны в панели **Components**.
 
@@ -24,7 +24,7 @@
 | `AllowedFirst` | Flower |
 | `AllowedSecond` | Flower |
 
-Игровые события наследуются от [BP_Basket](../Debt/BP_Basket.md). Откройте родительский Blueprint, чтобы проследить цепочку узлов.
+Игровые события наследуются от [BP_Basket](../Common/BP_Basket.md). Откройте родительский Blueprint, чтобы проследить цепочку узлов.
 
 ## Проверка в VR
 
