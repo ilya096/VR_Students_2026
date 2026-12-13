@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <title>StudentVR · выбор проекта · вторая страница</title>
+  <rect id="DirectoryBG" x="0" y="0" width="800" height="500" fill="#162b42"/>
+  <rect id="BackButton" x="626" y="11" width="149" height="49" rx="8" fill="#ffd278"/>
+  <rect id="Test_Greenhouse" x="24" y="72" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_Detective" x="24" y="132" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_Debt" x="24" y="192" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_WinterForest" x="24" y="252" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_Cyberengineer" x="24" y="312" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_Morok" x="24" y="372" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_ZeroZone" x="24" y="432" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_TreasureIsland" x="406" y="72" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_LastYard" x="406" y="132" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_LastStation" x="406" y="192" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_ParcelPoint" x="406" y="252" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_Garden" x="406" y="312" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_Flora" x="406" y="372" width="370" height="51" rx="8" fill="#355675"/>
+  <rect id="Test_Witchconer" x="406" y="432" width="370" height="51" rx="8" fill="#355675"/>
+  <g id="Guides" font-family="Roboto, Arial, sans-serif" fill="#f7fcff" font-weight="700">
+    <text x="26" y="44" font-size="28">Выбор проекта</text>
+    <text x="700" y="43" font-size="21" text-anchor="middle" fill="#132735">Назад</text>
+    <text x="209" y="105" font-size="20" text-anchor="middle">Бабушкина теплица</text>
+    <text x="209" y="165" font-size="20" text-anchor="middle">Детектив</text>
+    <text x="209" y="225" font-size="20" text-anchor="middle">Долг</text>
+    <text x="209" y="285" font-size="20" text-anchor="middle">Зимний лес</text>
+    <text x="209" y="345" font-size="20" text-anchor="middle">Киберинженер</text>
+    <text x="209" y="405" font-size="20" text-anchor="middle">Морок</text>
+    <text x="209" y="465" font-size="20" text-anchor="middle">Нулевая зона</text>
+    <text x="591" y="105" font-size="20" text-anchor="middle">Остров сокровищ</text>
+    <text x="591" y="165" font-size="20" text-anchor="middle">Последний двор</text>
+    <text x="591" y="225" font-size="20" text-anchor="middle">Последняя станция</text>
+    <text x="591" y="285" font-size="20" text-anchor="middle">Пункт выдачи</text>
+    <text x="591" y="345" font-size="20" text-anchor="middle">Сад</text>
+    <text x="591" y="405" font-size="20" text-anchor="middle">Флора</text>
+    <text x="591" y="465" font-size="20" text-anchor="middle">Witchconer</text>
+  </g>
+</svg>
