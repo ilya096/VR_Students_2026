@@ -1,14 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-<title>Меню</title>
+<title>Чайная забвения</title>
 <rect width="800" height="500" fill="#182e40"/>
-<rect x="480" y="42" width="264" height="74" rx="8" fill="#f6c257"/>
 <rect x="290" y="155" width="447" height="7" rx="8" fill="#60d9bd"/>
 <rect x="709" y="144" width="28" height="28" rx="8" fill="#ffffff"/>
 <rect x="56" y="207" width="688" height="96" rx="8" fill="#60d9bd"/>
 <rect x="56" y="329" width="688" height="96" rx="8" fill="#365568"/>
 <g id="Guides">
-<text x="261.0" y="95.65" fill="#f5fbff" font-family="Roboto,Arial" font-size="39" text-anchor="middle">Главное меню</text>
-<text x="612.0" y="87.75" fill="#092831" font-family="Roboto,Arial" font-size="25" text-anchor="middle">Все проекты</text>
+<text x="402.0" y="94.6" fill="#f5fbff" font-family="Roboto,Arial" font-size="36" text-anchor="middle">Чайная забвения</text>
 <text x="169.0" y="167.6" fill="#f5fbff" font-family="Roboto,Arial" font-size="26" text-anchor="middle">Громкость</text>
 <text x="513.5" y="158.85" fill="#092831" font-family="Roboto,Arial" font-size="1" text-anchor="middle"></text>
 <text x="723.0" y="158.35" fill="#f5fbff" font-family="Roboto,Arial" font-size="1" text-anchor="middle"></text>
