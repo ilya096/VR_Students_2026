@@ -1,12 +1,12 @@
 # StudentVR · справочник для дизайнера
 
-Пакет для проектов на Unreal Engine 5.7 с **VR Template**. Здесь описаны 111 основных классов. Ещё девять [классов для стендов](../../project/MyProject/Content/StudentVR/TestMaps/Kit/README.md) показывают появляющиеся предметы и ответ котла.
+Пакет для проектов на Unreal Engine 5.7 с **VR Template**. Здесь описаны 182 основных класса. Ещё девять [классов для стендов](../../project/MyProject/Content/StudentVR/TestMaps/Kit/README.md) показывают появляющиеся предметы и ответ котла.
 
-**[ГДД всех 14 проектов и общих систем](../../project/MyProject/Content/StudentVR/README.md)** объясняют правила игры, взаимодействия между объектами, последствия ошибок и условия завершения. Ниже у каждого раздела есть ссылка на соответствующий ГДД.
+**[ГДД всех проектов и общих систем](../../project/MyProject/Content/StudentVR/README.md)** объясняют правила игры, взаимодействия между объектами, последствия ошибок и условия завершения. Ниже у каждого раздела есть ссылка на соответствующий ГДД.
 
 ## Проверка MyProject в шлеме
 
-Откройте [MyProject.uproject](../../project/MyProject/MyProject.uproject) в UE 5.7. На карте `L_VRStart` выберите **Play → VR Preview → Все проекты**. Нажмите курок над названием и отпустите. На каждом стенде правый стик отвечает за ходьбу, левый — за поворот. Круги возврата и повтора находятся за спиной при входе. [Сценарии для 14 карт](../../project/MyProject/Content/StudentVR/TestMaps/README.md). Кнопка «Начать игру» открывает `VRTemplateMap`.
+Откройте [MyProject.uproject](../../project/MyProject/MyProject.uproject) в UE 5.7. На карте `L_VRStart` выберите **Play → VR Preview → Все проекты**. Нажмите курок над названием и отпустите. На каждом стенде правый стик отвечает за ходьбу, левый — за поворот. Круги возврата и повтора находятся за спиной при входе. [Сценарии для 31 карты](../../project/MyProject/Content/StudentVR/TestMaps/README.md). Кнопка «Начать игру» открывает `VRTemplateMap`.
 
 ## Перенос в другой проект
 
@@ -268,3 +268,129 @@
 - [Щиток с кодом · BP_FusePanel](ZeroZone/BP_FusePanel.md)
 - [Зона укрытия · BP_HidingPlace](ZeroZone/BP_HidingPlace.md)
 - [Встреча с аномалией · BP_Anomaly](ZeroZone/BP_Anomaly.md)
+
+
+### Дополнительные общие классы
+
+- [BP_SafeNote](Common/BP_SafeNote.md) — Записка с возвратом
+- [BP_SafeKey](Common/BP_SafeKey.md) — Ключ с возвратом
+- [BP_SlideBox](Common/BP_SlideBox.md) — Выдвижной ящик
+- [BP_HingedBox](Common/BP_HingedBox.md) — Крышка с защёлками
+- [BP_UnlockRoute](Common/BP_UnlockRoute.md) — Событие отпирания
+- [BP_SwipeTool](Common/BP_SwipeTool.md) — Рабочая кромка
+- [BP_SweepSpot](Common/BP_SweepSpot.md) — Пятно со счётчиком
+- [BP_StoryButton](Common/BP_StoryButton.md) — Кнопка действия
+- [BP_ShowItem](Common/BP_ShowItem.md) — Предмет с условием
+- [BP_RoamingActor](Common/BP_RoamingActor.md) — Движение между точками
+- [BP_Chaser](Common/BP_Chaser.md) — Преследование
+
+### Where Is Home
+
+- [BP_HomeDeath](WhereIsHome/BP_HomeDeath.md) — Поражение в VR
+- [BP_HomeKey](WhereIsHome/BP_HomeKey.md) — Подбор ключа стиком
+- [WBP_GameOver](WhereIsHome/WBP_GameOver.md) — экран поражения
+
+### Последняя ночь
+
+- [BP_CaseDial](LastNight/BP_CaseDial.md) — Диск чемодана
+- [BP_CaseCode](LastNight/BP_CaseCode.md) — Проверка комбинации
+- [BP_CoverArt](LastNight/BP_CoverArt.md) — Картина с тайником
+
+### Night Shift
+
+- [BP_ServiceCart](NightShift/BP_ServiceCart.md) — Тележка уборщика
+- [BP_GuideCat](NightShift/BP_GuideCat.md) — Подсказки кошки
+- [BP_ShiftMop](NightShift/BP_ShiftMop.md) — Швабра с тележки
+
+### Осколки света
+
+- [BP_VaseRepair](LightShards/BP_VaseRepair.md) — Восстановление вазы
+- [BP_GlueTube](LightShards/BP_GlueTube.md) — Клей с крышкой
+- [BP_PolishCloth](LightShards/BP_PolishCloth.md) — Салфетка
+- [BP_VisitorGate](LightShards/BP_VisitorGate.md) — Дверь для гостя
+
+### Фруктовая драма
+
+- [BP_PalmBook](FruitDrama/BP_PalmBook.md) — Блокнот в левой руке
+- [BP_EvidencePage](FruitDrama/BP_EvidencePage.md) — Страница улики
+- [BP_FruitClue](FruitDrama/BP_FruitClue.md) — Находка для блокнота
+- [BP_CucumberTalk](FruitDrama/BP_CucumberTalk.md) — Допрос Огурца
+- [BP_PassportCheck](FruitDrama/BP_PassportCheck.md) — Подделка паспорта
+- [BP_NovelPanel](FruitDrama/BP_NovelPanel.md) — Иллюстрации и реплики
+
+### Чайная забвения
+
+- [BP_TeaGuest](TeaHouse/BP_TeaGuest.md) — Пять гостей
+- [BP_TeaCup](TeaHouse/BP_TeaCup.md) — Чашка чая
+- [BP_TeaPause](TeaHouse/BP_TeaPause.md) — Пауза смены
+
+### Loss of Control
+
+- [BP_LockedPrompt](LossOfControl/BP_LockedPrompt.md) — Подсказка у двери
+
+### Хаос на ПВЗ
+
+- [BP_QueueGuest](ParcelChaos/BP_QueueGuest.md) — Посетитель на свободном месте
+- [BP_ShiftTotals](ParcelChaos/BP_ShiftTotals.md) — Итог смены
+
+### Walt 7
+
+- [BP_AnomalyCamera](Walt7/BP_AnomalyCamera.md) — Режим фотоаппарата
+
+### Тайная лавка
+
+- [BP_ShopBroom](SecretShop/BP_ShopBroom.md) — Метла
+- [BP_HeavySeat](SecretShop/BP_HeavySeat.md) — Тяжёлое кресло
+- [BP_WastePaper](SecretShop/BP_WastePaper.md) — Бумажный мусор
+
+### Инспекция из загробного мира
+
+- [BP_CofferLock](AfterlifeInspection/BP_CofferLock.md) — Замок сундука
+- [BP_Sapphire](AfterlifeInspection/BP_Sapphire.md) — Парящий сапфир
+
+### Последнее представление
+
+- [BP_CircusStart](LastShow/BP_CircusStart.md) — Стол с запиской
+- [BP_CircusMask](LastShow/BP_CircusMask.md) — Маска для стола
+- [BP_MaskTable](LastShow/BP_MaskTable.md) — Стол сбора масок
+- [BP_RestartShow](LastShow/BP_RestartShow.md) — Повтор после поимки
+
+### Циклоп
+
+- [BP_IslandHint](Cyclops/BP_IslandHint.md) — Действие рядом
+- [BP_WanderingSheep](Cyclops/BP_WanderingSheep.md) — Овца на пастбище
+- [BP_IslandHealth](Cyclops/BP_IslandHealth.md) — Сердца и голод
+- [BP_CookedMeat](Cyclops/BP_CookedMeat.md) — Готовая еда
+- [BP_IslandBasket](Cyclops/BP_IslandBasket.md) — Корзина шерсти
+- [BP_Pottery](Cyclops/BP_Pottery.md) — Лепка кувшина
+- [BP_Odysseus](Cyclops/BP_Odysseus.md) — Встреча с Одиссеем
+
+### Take a look
+
+- [BP_BeltControl](TakeALook/BP_BeltControl.md) — Лента с кнопкой
+- [BP_SoftMonster](TakeALook/BP_SoftMonster.md) — Захват персонажа
+- [BP_HandPointer](TakeALook/BP_HandPointer.md) — Указка
+
+### Офис Кавапо
+
+- [BP_RoomChecklist](KavapoOffice/BP_RoomChecklist.md) — Уборка комнаты
+- [BP_OfficeGhost](KavapoOffice/BP_OfficeGhost.md) — Призрак в комнате
+- [BP_Flicker](KavapoOffice/BP_Flicker.md) — Мигающая лампа
+
+### Дело №27
+
+- [BP_CasePhone](Case27/BP_CasePhone.md) — Звонок сестры
+- [BP_CaseFile](Case27/BP_CaseFile.md) — Папка дела
+- [BP_CaseCard](Case27/BP_CaseCard.md) — Карточка дела
+- [BP_InspectedClue](Case27/BP_InspectedClue.md) — Осмотр улики
+- [BP_CaseRecorder](Case27/BP_CaseRecorder.md) — Диктофон Антона
+- [BP_CaseNotebook](Case27/BP_CaseNotebook.md) — Цели дела
+- [BP_CaseSaucer](Case27/BP_CaseSaucer.md) — Блюдце над конвертом
+
+### Тени отеля «Беркли»
+
+- [BP_LuggageSlot](BerkeleyHotel/BP_LuggageSlot.md) — Ячейка багажа
+- [BP_Luggage](BerkeleyHotel/BP_Luggage.md) — Багаж на три места
+- [BP_HotelKey](BerkeleyHotel/BP_HotelKey.md) — Ключ от номера
+- [BP_HotelTasks](BerkeleyHotel/BP_HotelTasks.md) — Список дел
+- [BP_HotelSafe](BerkeleyHotel/BP_HotelSafe.md) — Круговой замок

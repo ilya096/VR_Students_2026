@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<title>Проекты</title>
+<rect width="800" height="500" fill="#182e40"/>
+<rect x="631" y="10" width="147" height="48" rx="8" fill="#f6c257"/>
+<rect x="292" y="10" width="145" height="48" rx="8" fill="#24465d"/>
+<rect x="454" y="10" width="145" height="48" rx="8" fill="#24465d"/>
+<rect x="24" y="73.0" width="370" height="74.6" rx="8" fill="#24465d"/>
+<rect x="24" y="156.6" width="370" height="74.6" rx="8" fill="#24465d"/>
+<rect x="24" y="240.2" width="370" height="74.6" rx="8" fill="#24465d"/>
+<rect x="24" y="323.8" width="370" height="74.6" rx="8" fill="#24465d"/>
+<rect x="24" y="407.4" width="370" height="74.6" rx="8" fill="#24465d"/>
+<rect x="406" y="73.0" width="370" height="74.6" rx="8" fill="#24465d"/>
+<rect x="406" y="156.6" width="370" height="74.6" rx="8" fill="#24465d"/>
+<rect x="406" y="240.2" width="370" height="74.6" rx="8" fill="#24465d"/>
+<rect x="406" y="323.8" width="370" height="74.6" rx="8" fill="#24465d"/>
+<rect x="406" y="407.4" width="370" height="74.6" rx="8" fill="#24465d"/>
+<g id="Guides">
+<text x="145.5" y="44.75" fill="#f5fbff" font-family="Roboto,Arial" font-size="25" text-anchor="middle">Проекты   2 / 3</text>
+<text x="704.5" y="41.0" fill="#092831" font-family="Roboto,Arial" font-size="20" text-anchor="middle">В меню</text>
+<text x="364.5" y="41.0" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Назад</text>
+<text x="526.5" y="41.0" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Далее</text>
+<text x="209.0" y="117.3" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Where Is Home</text>
+<text x="209.0" y="200.89999999999998" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Последняя ночь</text>
+<text x="209.0" y="284.5" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Night Shift</text>
+<text x="209.0" y="368.1" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Осколки света</text>
+<text x="209.0" y="451.7" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Фруктовая драма</text>
+<text x="591.0" y="117.3" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Чайная забвения</text>
+<text x="591.0" y="200.89999999999998" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Loss of Control</text>
+<text x="591.0" y="284.5" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Хаос на ПВЗ</text>
+<text x="591.0" y="368.1" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Walt 7</text>
+<text x="591.0" y="451.7" fill="#f5fbff" font-family="Roboto,Arial" font-size="20" text-anchor="middle">Тайная лавка</text>
+</g></svg>
