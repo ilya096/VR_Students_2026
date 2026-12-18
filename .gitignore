@@ -11,6 +11,49 @@
 *.tmp
 
 # IDE workspaces generated next to the Unreal project
+/project/SvKhaos/.vs/
+/project/SvKhaos/.idea/
+/project/SvKhaos/.vscode/
+/project/SvKhaos/*.sln
+/project/SvKhaos/*.slnx
+/project/SvKhaos/*.suo
+/project/SvKhaos/*.VC.db
+/project/SvKhaos/*.VC.opendb
+/project/SvKhaos/*.xcworkspace/
+/project/SvKhaos/*.xcodeproj/
+
+# Unreal-generated data. Keep Config, Content, Source and Build inputs in Git.
+/project/SvKhaos/Binaries/
+/project/SvKhaos/DerivedDataCache/
+/project/SvKhaos/Intermediate/
+/project/SvKhaos/Saved/
+/project/SvKhaos/Build/Receipts/
+/project/SvKhaos/Plugins/**/Intermediate/
+/project/SvKhaos/Plugins/**/DerivedDataCache/
+/project/SvKhaos/Plugins/**/Saved/
+/project/SvKhaos/Plugins/**/Binaries/
+
+# Per-user settings, local collections and signing keys
+/project/SvKhaos/Config/User*.ini
+/project/SvKhaos/Config/*/User*.ini
+/project/SvKhaos/Content/Developers/*/Collections/
+/project/SvKhaos/**/*.keystore
+/project/SvKhaos/**/*.jks
+/project/SvKhaos/**/*.p12
+/project/SvKhaos/**/*.pfx
+/project/SvKhaos/**/*.mobileprovision
+
+# Packaged output if exported into the project
+/project/SvKhaos/PackagedBuilds/
+/project/SvKhaos/Windows/
+/project/SvKhaos/WindowsNoEditor/
+/project/SvKhaos/Android_ASTC/
+/project/SvKhaos/Android_Multi/
+/project/SvKhaos/*.apk
+/project/SvKhaos/*.aab
+/project/SvKhaos/*.obb
+
+# IDE workspaces generated next to the Unreal project
 /project/MyProject/.vs/
 /project/MyProject/.idea/
 /project/MyProject/.vscode/
@@ -52,3 +95,4 @@
 /project/MyProject/*.apk
 /project/MyProject/*.aab
 /project/MyProject/*.obb
+
