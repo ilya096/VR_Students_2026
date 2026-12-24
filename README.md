@@ -1,6 +1,6 @@
 # Бабушкина теплица · VR для Unreal Engine 5.7
 
-**Этап 01 · проект команды** — [инструкция запуска](project/Babushkina_teplitsa/README.md) · [состояние переноса](project/Babushkina_teplitsa/HANDOFF.md) · [проверки](project/Babushkina_teplitsa/TESTING.md). В ветке `codex/student/Greenhouse-stage-01` открывайте [babushkina_teplitsa.uproject](project/Babushkina_teplitsa/babushkina_teplitsa.uproject) и карту `/Game/VRTemplate/VRTemplateMap`.
+**GreenhousePlus · VR-версия** — [инструкция запуска](project/Babushkina_teplitsa/README.md) · [результаты проверок](project/Babushkina_teplitsa/HANDOFF.md) · [проверки](project/Babushkina_teplitsa/TESTING.md). В ветке `GreenhousePlus` открывайте [babushkina_teplitsa.uproject](project/Babushkina_teplitsa/babushkina_teplitsa.uproject) и карту `/Game/VRTemplate/VRTemplateMap`.
 
 ## Исходный учебный проект MyProject
 

@@ -2,7 +2,7 @@
 
 ## Автоматический прогон
 
-Из корня worktree `codex/student/Greenhouse-stage-01` запустите в PowerShell отдельный процесс редактора. Дождитесь окончания предыдущей сессии проекта. PythonScriptPlugin включается только для теста.
+Из корня worktree `GreenhousePlus` запустите в PowerShell отдельный процесс редактора. Дождитесь окончания предыдущей сессии проекта. PythonScriptPlugin включается только для теста.
 
 ```powershell
 $project = (Resolve-Path '.\project\Babushkina_teplitsa').Path

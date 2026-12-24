@@ -4,8 +4,8 @@
 
 ## Запуск в Windows
 
-1. В корне рабочей копии проверьте `git branch --show-current`. Для этого этапа нужна ветка `codex/student/Greenhouse-stage-01`. Требуются Unreal Engine 5.7 и Git LFS.
-2. Выполните `git lfs ls-files --include="project/Babushkina_teplitsa/**"`. Перед путями ожидается `*`. Если вместо пакетов остались указатели, используйте `git lfs checkout "project/Babushkina_teplitsa/**"` при наличии локальных объектов. После публикации ветки для загрузки с сервера подойдёт `git lfs pull --include="project/Babushkina_teplitsa/**"`.
+1. В корне рабочей копии проверьте `git branch --show-current`. Для этого этапа нужна ветка `GreenhousePlus`. Требуются Unreal Engine 5.7 и Git LFS.
+2. Выполните `git lfs ls-files --include="project/Babushkina_teplitsa/**"`. Перед путями ожидается `*`. Если вместо пакетов остались указатели, используйте `git lfs checkout "project/Babushkina_teplitsa/**"` при наличии локальных объектов. Для загрузки с GitHub выполните `git lfs pull --include="project/Babushkina_teplitsa/**"`.
 3. Откройте [babushkina_teplitsa.uproject](babushkina_teplitsa.uproject). При первом запуске дождитесь индексации контента и сборки шейдеров. Проект проверялся в UE 5.7.4.
 4. Стартовая и игровая карта совпадают. Если редактор восстановил другую вкладку, откройте `/Game/VRTemplate/VRTemplateMap`. Для проверки загрузки запустите Play In Editor.
 5. Для VR подключите контроллеры и шлем, выберите активную среду OpenXR до старта редактора и запустите **VR Preview**. Пройдите [сценарии приёмки](TESTING.md).
