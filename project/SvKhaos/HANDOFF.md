@@ -202,7 +202,7 @@ UnrealEditor-Cmd.exe PCAudit.uproject /Game/VRTemplate/VRTemplateMap -game -PCPr
 
 ### Повторение проверок
 
-В отдельную пустую папку скопировать актуальные Content и Config, распаковать туда `TestSource.zip` из RushQA, скопировать `source.txt` в Saved. Собрать PCAuditEditor для Win64 Development в UE 5.7. Команда для проверки выдачи из корня копии при доступном UnrealEditor-Cmd.exe в PATH
+В отдельную пустую папку скопировать актуальные Content и Config, распаковать туда `TestSource.zip` из RushQA, скопировать `source.txt` в Saved. Собрать PCAuditEditor для Win64 Development в UE 5.7. Если UnrealEditor-Cmd.exe доступен в PATH, проверку выдачи можно запустить из корня копии.
 
 ```powershell
 UnrealEditor-Cmd.exe PCAudit.uproject /Game/VRTemplate/VRTemplateMap -game -PCProbe -PlusProbe -benchmark -seconds=145 -fps=60 -nullrhi -NoHMD -unattended -nosound -NoSaveConfig
@@ -211,3 +211,7 @@ UnrealEditor-Cmd.exe PCAudit.uproject /Game/VRTemplate/VRTemplateMap -game -PCPr
 - Для смен заменить `-PlusProbe` на `-RushTest`. Для проверки ввода использовать `-FireKeys` и `-seconds=26`.
 - Для снимков заменить `-nullrhi` на `-RenderOffscreen -ResX=1280 -ResY=720 -windowed -NoScreenMessages`. Для сканеров использовать `-PlusProbe -RushViews` и 50 с, для табло `-RushTest -RushBoards` и 64 с.
 - Модуль PCAudit нужен для изолированных тестов. Генераторы Blueprint рассчитаны на исходные ревизии и при проверке готовой версии не запускаются.
+
+### Завершение работы с расширенной сменой
+
+В локальном коммите `5cfb62e` ветки `ParcelChaosPlus` сохранены пять ассетов, документация и два снимка. У каждого ассета совпали контрольные суммы файла в проверенной копии, рабочего проекта и указателя Git LFS. Содержимое архива исходников тестов сверено побайтно. Временная копия PCPlayTest удалена. Осталась одна рабочая директория Git. Изменение в MyProject и прежний stash от main сохранены. Базовая ветка осталась на `b6530b3`.
