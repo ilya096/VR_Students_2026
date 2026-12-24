@@ -175,3 +175,7 @@ UnrealEditor-Cmd.exe PCAudit.uproject /Game/VRTemplate/VRTemplateMap -game -PCPr
 ```powershell
 UnrealEditor-Cmd.exe PCAudit.uproject /Game/VRTemplate/VRTemplateMap -game -PCProbe -PlusProbe -benchmark -seconds=175 -fps=60 -nullrhi -NoHMD -unattended -nosound -NoSaveConfig
 ```
+
+### Завершение интеграции
+
+База с покупателями сохранена в `92b3373`, с документацией в `b6530b3` на `codex/student/ParcelChaos`. Игровые изменения Plus, документация и два кадра сохранены в `1531f06` отдельной ветки `ParcelChaosPlus`. Для 11 ассетов совпали хеши рабочего дерева, ссылок Git LFS и проверенной копии. Архив тестов проверен побайтно. Временная копия PCPlayTest удалена. Осталась одна рабочая директория Git. Изменение MyProject и прежний stash от main сохранены, отправки в удалённый репозиторий не было.
