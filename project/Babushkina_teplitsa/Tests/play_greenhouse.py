@@ -147,6 +147,110 @@ def play(w, session):
     yield from frame(turn=-1)
     assert abs(pawn.get_actor_rotation().yaw - yaw) < 0.01
     log("motion OK")
+    # Each rail starts at its original editor transform. In play both panels close.
+    rails = sorted(gs.get_all_actors_of_class(w, u.load_class(
+        None, "/Game/StudentVR/Greenhouse/BP_SlidingDoorLeaf.BP_SlidingDoorLeaf_C")),
+        key=lambda a: a.get_actor_location().y)
+    assert len(rails) == 2
+    panels = [get(r, "DoorPanel") for r in rails]
+    grips = [get(r, "HandleGrip") for r in rails]
+    jamb, = [a for a in gs.get_all_actors_of_class(w, u.StaticMeshActor)
+             if a.get_name() == "StaticMeshActor_34"]
+    assert str(jamb.static_mesh_component.get_collision_profile_name()) == "NoCollision"
+
+    def check_panel(index, opened):
+        door = panels[index]
+        anchor = rails[index].get_actor_location()
+        direction = -1 if index == 0 else 1
+        expected = anchor + u.Vector(0, direction * (opened - 60.3), 0)
+        assert (door.get_actor_location() - expected).length() < 0.1, (
+            index, door.get_actor_location(), expected)
+        assert get(rails[index], "HandleZone").get_attach_parent() == get(rails[index], "Carriage")
+        assert "CUSTOM" in str(get(grips[index], "GrabType"))
+        assert door.get_attach_parent_actor() == rails[index]
+        assert abs(door.get_actor_rotation().yaw - direction * 90) < 0.1
+
+    for i, g in enumerate(grips):
+        log("leaf", i, panels[i].get_actor_location(), g.get_world_location(),
+            get(g, "GrabType"), get(rails[i], "HandleZone").get_collision_enabled())
+        check_panel(i, 0)
+    if session == 1:
+        initial = pawn.get_actor_location()
+        pawn.set_actor_location(u.Vector(553, 441, initial.z), False, True)
+
+        def walk(seconds):
+            start = gs.get_time_seconds(w)
+            while gs.get_time_seconds(w) - start < seconds:
+                yield from frame(move=(0, 1))
+            yield from frame()
+
+        def press(side, point, index=None):
+            move_hand(side, point)
+            axes[side] = 0.7
+            yield from frame()
+            expected = None if index is None else grips[index]
+            assert get(pawn, "HeldComponent" + side) == expected, (
+                "door grip", side, index, get(pawn, "HeldComponent" + side))
+
+        def release(side):
+            axes[side] = 0.0
+            yield from frame()
+            assert not get(pawn, "HeldComponent" + side)
+
+        yield from walk(0.65)
+        log("blocked", pawn.get_actor_location())
+        assert 570 < pawn.get_actor_location().x < 596
+        yield from press(right, u.Vector(609, 364, 95))
+        yield from release(right)
+        yield from press(right, u.Vector(607, 403, 127))
+        yield from release(right)
+        start = grips[0].get_world_location() + u.Vector(-7, 0, 0)
+        yield from press(left, start, 0)
+        yield from press(right, start)
+        yield from release(right)
+        move_hand(left, start + u.Vector(4, -19, 9))
+        yield from wait(0.08)
+        check_panel(0, 19)
+        check_panel(1, 0)
+        yield from release(left)
+        move_hand(left, initial)
+        yield from wait(0.15)
+        check_panel(0, 19)
+        for i, side in enumerate((right, left)):
+            yield from press(side, grips[i].get_world_location() + u.Vector(-7, 0, 0), i)
+        for i, side in enumerate((right, left)):
+            move_hand(side, grips[i].get_world_location() + u.Vector(-7, 72 if i else -72, 0))
+        yield from wait(0.12)
+        for i, side in enumerate((right, left)):
+            check_panel(i, 48.3)
+            yield from release(side)
+        # An attempted close must not trap the player in the doorway.
+        start_time = gs.get_time_seconds(w)
+        while pawn.get_actor_location().x < 608:
+            assert gs.get_time_seconds(w) - start_time < 1, "blocked by open door"
+            yield from frame(move=(0, 1))
+        yield from wait(0.1)
+        for i, side in enumerate((left, right)):
+            pos = grips[i].get_world_location() + u.Vector(-7, 0, 0)
+            yield from press(side, pos, i)
+            move_hand(side, pos + u.Vector(0, -70 if i else 70, 0))
+            yield from wait(0.1)
+            yield from release(side)
+        log("clearance", panels[1].get_actor_location().y - panels[0].get_actor_location().y - 144)
+        assert panels[1].get_actor_location().y - panels[0].get_actor_location().y > 186
+        yield from walk(0.55)
+        log("crossed", pawn.get_actor_location())
+        assert pawn.get_actor_location().x > 654
+        for i, side in enumerate((left, right)):
+            pos = grips[i].get_world_location() + u.Vector(7, 0, 0)
+            yield from press(side, pos, i)
+            move_hand(side, pos + u.Vector(0, -70 if i else 70, 0))
+            yield from wait(0.08)
+            yield from release(side)
+            check_panel(i, 0)
+        pawn.set_actor_location(initial, False, True)
+        yield from frame()
+        log("sliding door OK")
     # Drop on the same flat patch with a small pitch. Leave the grip sphere
     # accessible while the physics-only footprint settles on the floor.
     if session == 1:
