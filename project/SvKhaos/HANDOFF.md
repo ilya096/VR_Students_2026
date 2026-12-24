@@ -12,7 +12,7 @@
 |---|---|
 | Локальная папка | `D:\_CODEX\VR\Students2026` |
 | Репозиторий | [ilya096/VR_Students_2026](https://github.com/ilya096/VR_Students_2026) |
-| Ветка | `codex/student/ParcelChaos`, базовый коммит `ec36551` |
+| Ветка | `codex/student/ParcelChaos`, версия покупателей `92b3373` |
 | Рабочий проект | [project/SvKhaos/SvKsxaosnapvz.uproject](SvKsxaosnapvz.uproject) |
 | Движок | UE 5.7, `C:\Program Files\Epic Games\UE_5.7` |
 | Карта | `/Game/VRTemplate/VRTemplateMap` |
@@ -142,4 +142,6 @@ UnrealEditor-Cmd.exe PCAudit.uproject /Game/VRTemplate/VRTemplateMap -game -PCPr
 
 ## Документация и подготовка Plus от 24 декабря
 
-Готовятся [общий ГДД](docs/GDD.md), [концепт](docs/project-concept.md), [список механик](docs/feature-index.md) и [справочник классов](docs/scene-classes.md). Основой для отдельной ветки ParcelChaosPlus станет локальный снимок текущего Parcel Chaos. Правку в MyProject в него не включать. Запрос пользователя для Plus — после проверки телефона показать один из трёх символов на фоне одного из двух цветов. Игрок должен дойти до стеллажа и щелчком сканера подтвердить соответствующую посылку.
+Готовы [общий ГДД](docs/GDD.md), [концепт](docs/project-concept.md), [список механик](docs/feature-index.md) и [справочник классов](docs/scene-classes.md). Локальный коммит 92b3373 сохраняет все 54 файла предыдущего этапа в пределах SvKhaos. Отдельная ветка ParcelChaosPlus ответвляется после сохранения документации. Правку в MyProject в него не включать. Запрос пользователя для Plus — после проверки телефона показать один из трёх символов на фоне одного из двух цветов. Игрок должен дойти до стеллажа и щелчком сканера подтвердить соответствующую посылку.
+
+Сверка с выгрузкой UE 5.7 дала 193 актора 32 классов. Локальная копия инвентаризации находится в Saved/CustomerQA/PlusQA/Base/Classes.tsv. На карте 60 секунд на смену и 5 секунд между появлениями покупателей. Действует переопределение BP_FirstPersonGameMode, хотя глобальные настройки указывают на BP_XRGameMode. В базе переопределение сохранено. Для проверки действий руками на копии карты выбрать BP_XRGameMode и проверить активный Pawn в логе. Устройства Quest Link при последнем прогоне не было.
