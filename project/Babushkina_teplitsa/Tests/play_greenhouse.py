@@ -106,6 +106,29 @@ def play(w, session):
     assert not get(plant, "Watered") and not get(plant, "Fertilized")
     assert not get(can, "Quantity") and not can.is_overlapping_actor(tap)
     assert "test 123" not in str(get(book, "DisplayText"))
+    water = get(can, "Cylinder")
+    tint = get(glasses, "LensTint")
+    foliage = get(plant, "Visual")
+    pot = foliage.get_material(1)
+    original = foliage.get_material(0)
+
+    def verify_leaves():
+        watered = get(plant, "Watered")
+        fed = get(plant, "Fertilized")
+        assert foliage.get_material(1) == pot
+        leaves = foliage.get_material(0)
+        if not (watered or fed):
+            assert leaves == original
+            return
+        assert isinstance(leaves, u.MaterialInstanceDynamic)
+        color = leaves.get_vector_parameter_value("Color_Tint")
+        wanted = ((0.238, 0.71, 0.076) if watered and fed else
+                  (0.185, 0.52, 0.065) if watered else (0.385, 0.61, 0.024))
+        actual = (color.r, color.g, color.b)
+        assert all(abs(a - b) < 0.001 for a, b in zip(actual, wanted)), actual
+
+    assert not get(tint, "enabled") and not water.is_visible()
+    verify_leaves()
     yield from step(0)
     for x, y in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
         before = pawn.get_actor_location()
@@ -124,6 +147,62 @@ def play(w, session):
     yield from frame(turn=-1)
     assert abs(pawn.get_actor_rotation().yaw - yaw) < 0.01
     log("motion OK")
+    # Drop on the same flat patch with a small pitch. Leave the grip sphere
+    # accessible while the physics-only footprint settles on the floor.
+    if session == 1:
+        for index, obj in enumerate((note, can, food, glasses, book)):
+            side = (left, right)[index % 2]
+            origin = obj.get_actor_location()
+            yield from grab(obj, side)
+            hand = controllers[side]
+            rotation = hand.get_world_rotation()
+            hand.set_world_rotation(u.Rotator(roll=0, pitch=12, yaw=0), False, True)
+            move_hand(side, u.Vector(110, 350, 112))
+            yield from frame()
+            yield from drop(obj, side)
+            hand.set_world_rotation(rotation, False, True)
+            body = get(obj, "Body")
+            assert body.is_simulating_physics()
+            yield from wait(1.7)
+            resting = obj.get_actor_location()
+            yield from wait(0.5)
+            drift = (obj.get_actor_location() - resting).length()
+            spin = body.get_physics_angular_velocity_in_degrees().length()
+            speed = body.get_physics_linear_velocity().length()
+            floor = u.SystemLibrary.get_component_bounds(get(obj, "SolidFootprint"))
+            bottom = floor[0].z - floor[1].z
+            log("floor", obj.get_name(), "drift", drift, "spin", spin, "speed", speed,
+                "bottom", bottom, "position", obj.get_actor_location())
+            assert drift < 2 and spin < 10 and speed < 5
+            assert -2 < bottom < 3 and (resting - u.Vector(110, 350, resting.z)).length() < 55
+            if obj == can:
+                # Pick it up before the return timer expires, then tip onto its side.
+                other = left if side == right else right
+                yield from grab(obj, other)
+                assert not body.is_simulating_physics()
+                move_hand(other, u.Vector(110, 350, 105))
+                yield from wait(2.1)
+                assert get(obj, "Held") and (obj.get_actor_location() - origin).length() > 100
+                other_hand = controllers[other]
+                saved = other_hand.get_world_rotation()
+                other_hand.set_world_rotation(u.Rotator(roll=0, pitch=82, yaw=0), False, True)
+                move_hand(other, u.Vector(110, 350, 112))
+                yield from frame()
+                yield from drop(obj, other)
+                other_hand.set_world_rotation(saved, False, True)
+                assert body.is_simulating_physics()
+                yield from wait(3.0)
+                side_position = obj.get_actor_location()
+                yield from wait(0.5)
+                drift = (obj.get_actor_location() - side_position).length()
+                spin = body.get_physics_angular_velocity_in_degrees().length()
+                log("regrab", side_position, "drift", drift, "spin", spin)
+                assert drift < 2 and spin < 10 and body.is_simulating_physics()
+                assert (side_position - u.Vector(110, 350, side_position.z)).length() < 40
+            yield from wait(0.9 if obj == can else 2.1)
+            assert (obj.get_actor_location() - origin).length() < 0.1
+            assert not body.is_simulating_physics()
+        log("drop stability OK")
     if session == 3:
         # The teaching GDD permits either order. The notebook must be read after care.
         yield from grab(food, left)
@@ -131,13 +210,14 @@ def play(w, session):
         yield from use(left)
         yield from drop(food, left)
         assert get(plant, "Fertilized") and not get(plant, "IsActive")
+        verify_leaves()
         yield from grab(book, right)
         yield from use(right)
         yield from drop(book, right)
         yield from step(0)
     yield from grab(glasses, right)
     yield from use(right)
-    assert not get(clue, "IsActive")
+    assert not get(clue, "IsActive") and not get(tint, "enabled")
     yield from grab(note, left, 1.0)
     yield from use(left)
     popup = note.get_component_by_class(u.WidgetComponent)
@@ -152,14 +232,17 @@ def play(w, session):
     yield from step(2)
     move_hand(right, plant.get_actor_location())
     yield from use(right)
-    assert not get(plant, "Watered")
+    assert not get(plant, "Watered") and not water.is_visible()
+    verify_leaves()
     move_hand(right, tap.get_actor_location())
-    assert get(can, "Quantity") == 1
+    assert water.is_visible() and get(can, "Quantity") == 1
     if not second:
         yield from step(3)
     move_hand(right, plant.get_actor_location())
     yield from use(right)
     assert get(plant, "Watered") and not get(can, "Quantity")
+    assert not water.is_visible()
+    verify_leaves()
     if session == 3:
         yield from wait(0.45)
         yield from step(6)
@@ -168,7 +251,7 @@ def play(w, session):
     move_hand(right, tap.get_actor_location())
     move_hand(right, plant.get_actor_location())
     yield from use(right)
-    assert get(can, "Quantity") == 1, "duplicate watering"
+    assert water.is_visible() and get(can, "Quantity") == 1, "duplicate watering"
     move_hand(right, u.Vector(110, 350, 60))
     yield from drop(can, right)
     yield from wait(0.65)
@@ -185,6 +268,7 @@ def play(w, session):
         assert get(plant, "Fertilized") and get(plant, "IsActive")
         yield from drop(food, left)
     yield from step(6)
+    verify_leaves()
     yield from grab(book, right)
     yield from use(right)
     assert get(book, "IsActive")
@@ -193,22 +277,23 @@ def play(w, session):
     assert get(glasses, "Available")
     yield from grab(glasses, left)
     yield from use(left)
-    assert get(clue, "IsActive")
+    assert get(clue, "IsActive") and not get(tint, "enabled")
     yield from drop(glasses, left)
     yield from step(8)
-    assert glasses.get_attach_parent_actor() == pawn
+    assert glasses.get_attach_parent_actor() == pawn and get(tint, "enabled")
     assert not u.SystemLibrary.is_timer_active(q, "check_quest")
     yield from grab(glasses, right)
-    assert not get(clue, "IsActive")
+    assert not get(clue, "IsActive") and not get(tint, "enabled")
     yield from use(right)
-    assert get(clue, "IsActive")
+    assert get(clue, "IsActive") and not get(tint, "enabled")
     yield from drop(glasses, right)
     yield from step(8)
     yield from wait(4.2)
     log("recovered", can.get_actor_location(), home)
     assert (can.get_actor_location() - home).length() < 0.1
-    assert glasses.get_attach_parent_actor() == pawn
+    assert glasses.get_attach_parent_actor() == pawn and get(tint, "enabled")
     assert get(q, "QuestStep") == 8
+    log("water, leaves, worn tint OK")
     log("PASS", session)
 
 
